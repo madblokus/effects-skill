@@ -115,7 +115,7 @@ export const Duotone: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <div style={{ ...fill, overflow: "hidden", background: "#1b0f5c" }}>
-      <Cam grade={false} style={{ filter: "grayscale(1) contrast(1.35) brightness(1.1)", mixBlendMode: "screen" }} />
+      <Cam grade={false} style={{ filter: "grayscale(1) contrast(1.25) brightness(1.6)", mixBlendMode: "screen" }} />
       <div style={{ ...fill, background: p.accent, mixBlendMode: "multiply" }} />
       <div style={{ ...fill, background: "linear-gradient(transparent 60%, rgba(27,15,92,0.85))" }} />
       <div style={{ position: "absolute", left: 60, right: 60, top: 1420, fontFamily: anton, fontSize: 210, lineHeight: 0.95, color: "#fff", opacity: op(pop(f, 6)), transform: `translateY(${(1 - m1(pop(f, 6))) * 60}px)` }}>{(p.word ?? "FOCUS").toUpperCase()}</div>
@@ -158,7 +158,8 @@ export const Cinema: React.FC = () => {
   const sub = interpolate(f, [24, 34, durationInFrames - 10, durationInFrames], [0, 1, 1, 0], clamp);
   return (
     <div style={{ ...fill, overflow: "hidden", background: "#000" }}>
-      <Cam grade={false} style={{ filter: "contrast(1.18) saturate(0.85) sepia(0.18) hue-rotate(-12deg)" }} />
+      {/* move the clip down when the head would sit under the top bar */}
+      <Cam grade={false} style={{ filter: "contrast(1.18) saturate(0.85) sepia(0.18) hue-rotate(-12deg)", transform: `translateY(${Math.max(0, 380 - p.face.top * H) * bars}px)` }} />
       <div style={{ ...fill, background: "linear-gradient(rgba(0,80,90,0.18), rgba(255,140,60,0.12))", mixBlendMode: "overlay" }} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: barH, background: "#000" }} />
       <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: barH, background: "#000" }} />
@@ -207,7 +208,7 @@ export const QuoteCard: React.FC = () => {
   return (
     <div style={{ ...fill, overflow: "hidden" }}>
       <Cam style={{ filter: "brightness(0.45) blur(2px)" }} />
-      <div style={{ position: "absolute", left: 70, right: 70, top: 520, borderRadius: 36, background: "rgba(18,16,15,0.78)", border: "2px solid rgba(255,255,255,0.14)", backdropFilter: "blur(10px)", padding: "50px 60px", color: "#fff", opacity: op(k), transform: `translateY(${(1 - m1(k)) * 80}px)` }}>
+      <div style={{ position: "absolute", left: 70, right: 70, top: 1180, borderRadius: 36, background: "rgba(18,16,15,0.78)", border: "2px solid rgba(255,255,255,0.14)", backdropFilter: "blur(10px)", padding: "50px 60px", color: "#fff", opacity: op(k), transform: `translateY(${(1 - m1(k)) * 80}px)` }}>
         <div style={{ fontFamily: lora, fontSize: 220, lineHeight: 0.6, color: p.accent, height: 110 }}>“</div>
         <div style={{ fontFamily: lora, fontStyle: "italic", fontSize: 72, lineHeight: 1.18 }}>{quote}</div>
         <div style={{ display: "flex", alignItems: "center", gap: 22, marginTop: 50, fontFamily: inter }}>
@@ -374,7 +375,7 @@ export const ZoomPunch: React.FC = () => {
   const word = words[beat % words.length];
   return (
     <div style={{ ...fill, overflow: "hidden", background: "#000" }}>
-      <Cam style={{ transform: `scale(${scale})`, transformOrigin: `${p.face.x * 100}% ${p.face.y * 100}%`, filter: `contrast(${1 + 0.15 * punch})` }} />
+      <Cam style={{ transform: `scale(${scale})`, transformOrigin: `${p.face.x * 100}% ${p.face.top * 100}%`, filter: `contrast(${1 + 0.15 * punch})` }} />
       <div style={{ ...fill, background: "#fff", opacity: punch * 0.25 }} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 1380, textAlign: "center", fontFamily: anton, fontSize: Math.min(240, Math.floor(1700 / Math.max(3, word.length))), color: "#fff", WebkitTextStroke: "4px #000", transform: `scale(${1 + 0.35 * punch})`, textShadow: `0 10px 30px rgba(0,0,0,0.5)` }}>{word}</div>
     </div>

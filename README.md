@@ -2,7 +2,7 @@
 
 A modified English version of [Dryxio/effects-skill](https://github.com/Dryxio/effects-skill) by Dryxio ([Agentic Academy](https://agentic-academy.fr)), MIT license.
 
-Changes from the original: all on-screen texts, messages and docs are in English; in `spotlight`, `red-collage`, `cover-star` and `documentary` the text is placed so the head hides less of it; `headline-wall` no longer covers the face; `comment-box` and `profile-wall` no longer show made-up numbers.
+Changes from the original: all on-screen texts, messages and docs are in English; in `spotlight`, `red-collage`, `cover-star` and `documentary` the text is placed so the head hides less of it; `headline-wall` no longer covers the face; `comment-box` and `profile-wall` no longer show made-up numbers. `orbit` shows 5 cards instead of 10, and `tier-list`, `quote-card`, `lineup`, `phone-fan`, `rabbit-hole`, `cinema` and `zoom-punch` no longer cover or crop the face.
 
 You film a talking-head clip, type `/effects spotlight` in Claude Code, and get the video back in 4K with the effect.
 

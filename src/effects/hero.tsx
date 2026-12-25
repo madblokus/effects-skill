@@ -68,7 +68,7 @@ export const GlassWidgets: React.FC = () => {
             <Spark size={44} color="#fff" />
           </div>
           <div>
-            <div style={{ fontSize: 18, opacity: 0.8, letterSpacing: 1 }}>EN MONTAGE</div>
+            <div style={{ fontSize: 18, opacity: 0.8, letterSpacing: 1 }}>NOW EDITING</div>
             <div style={{ fontSize: 28, fontWeight: 800 }}>soft UI pops</div>
             <div style={{ fontSize: 20, opacity: 0.8 }}>sfx · {secs} s</div>
           </div>
@@ -147,12 +147,11 @@ export const Orbit: React.FC = () => {
   const k = pop(f, 0, 16, 160);
   const cx0 = p.face.x * W;
   const cy0 = Math.max(820, Math.min(1180, p.face.y * H + 300));
-  const items = Array.from({ length: 10 }, (_, i) => {
-    const ring = i % 2;
+  const items = Array.from({ length: 5 }, (_, i) => {
     /* tilted orbit: behind the head at the top, in front only at chest height */
-    const a = (i / 10) * Math.PI * 2 + f * (ring ? -0.045 : 0.04) + (ring ? 1.1 : 0.4);
-    const cx = cx0 + Math.cos(a) * (ring ? 420 : 470) * m1(k);
-    const cy = cy0 + (ring ? 100 : 0) + Math.sin(a) * (ring ? 450 : 520) * m1(k);
+    const a = (i / 5) * Math.PI * 2 + f * 0.04 + 0.4;
+    const cx = cx0 + Math.cos(a) * 395 * m1(k);
+    const cy = cy0 + Math.sin(a) * 520 * m1(k);
     const depth = Math.sin(a);
     return { i, cx, cy, depth, s: 0.82 + 0.25 * depth };
   });

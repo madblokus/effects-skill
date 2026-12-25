@@ -164,7 +164,7 @@ export const Glass: React.FC<{ x: number; y: number; w: number; h: number; k: nu
       width: w,
       height: h,
       borderRadius: 34,
-      background: light ? "rgba(255,255,255,0.92)" : "rgba(255,248,240,0.26)",
+      background: light ? "rgba(255,255,255,0.92)" : "rgba(50,40,34,0.5)",
       backdropFilter: "blur(18px)",
       border: "2px solid rgba(255,255,255,0.45)",
       boxShadow: "0 18px 40px rgba(0,0,0,0.25)",

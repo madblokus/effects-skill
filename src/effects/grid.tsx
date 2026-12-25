@@ -21,7 +21,7 @@ export const Lineup: React.FC = () => {
           </div>
         );
       })}
-      <div style={{ position: "absolute", left: 0, right: 0, top: 410, textAlign: "center", fontFamily: inter, fontWeight: 800, fontSize: 40, color: "#fff", textShadow: "0 3px 16px rgba(0,0,0,0.6)", opacity: op(pop(f, 26)) }}>{p.title ? plain(p.title) : `5 versions of ${p.name}`}</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1300, textAlign: "center", fontFamily: inter, fontWeight: 800, fontSize: 56, color: "#fff", textShadow: "0 3px 16px rgba(0,0,0,0.6)", opacity: op(pop(f, 26)) }}>{p.title ? plain(p.title) : `5 versions of ${p.name}`}</div>
     </div>
   );
 };
@@ -175,6 +175,7 @@ export const PhoneFan: React.FC = () => {
   return (
     <div style={{ ...fill, overflow: "hidden", background: "#111" }}>
       <Cam style={{ filter: "brightness(0.4) blur(14px)", transform: "scale(1.1)" }} />
+      <div style={{ ...fill, transform: "scale(0.76)", transformOrigin: "50% 45%" }}>
       {[-1, 1, 0].map((n) => (
         <Phone key={n} style={{ left: 340 + n * 250 * m1(k), top: 430 + Math.abs(n) * 90, transform: `rotate(${n * 16 * m1(k)}deg)`, transformOrigin: "50% 110%", zIndex: n === 0 ? 2 : 1 }}>
           {n === 0 ? (
@@ -186,6 +187,7 @@ export const PhoneFan: React.FC = () => {
           )}
         </Phone>
       ))}
+      </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 1420, textAlign: "center", fontFamily: anton, fontSize: 130, color: "#fff", opacity: op(pop(f, 12)) }}>{(p.word ?? "MY REELS").toUpperCase()}</div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 1590, textAlign: "center", fontFamily: inter, fontSize: 36, color: "rgba(255,255,255,0.75)", fontWeight: 600 }}>{p.handle}</div>
     </div>
@@ -196,12 +198,12 @@ export const PhoneFan: React.FC = () => {
 export const RabbitHole: React.FC = () => {
   const f = useCurrentFrame();
   const phase = (f / 45) % 1;
-  const layers = Array.from({ length: 8 }, (_, i) => Math.pow(0.7, i + 1 - phase));
+  const layers = Array.from({ length: 8 }, (_, i) => Math.pow(0.48, i + 1 - phase));
   return (
     <div style={{ ...fill, overflow: "hidden" }}>
       <Cam />
       {layers.map((s, i) => (
-        <div key={i} style={{ position: "absolute", left: (W - W * s) / 2, top: (H - H * s) / 2 + 80 * s, width: W * s, height: H * s, borderRadius: 40 * s, overflow: "hidden", border: `${Math.max(2, 10 * s)}px solid #fff`, boxShadow: "0 0 50px rgba(0,0,0,0.5)", transform: `rotate(${Math.sin((f + i * 20) / 40) * 3}deg)` }}>
+        <div key={i} style={{ position: "absolute", left: (W - W * s) / 2, top: 1800 * (1 - s), width: W * s, height: H * s, borderRadius: 40 * s, overflow: "hidden", border: `${Math.max(2, 10 * s)}px solid #fff`, boxShadow: "0 0 50px rgba(0,0,0,0.5)", transform: `rotate(${Math.sin((f + i * 20) / 40) * 3 * (1 - s)}deg)` }}>
           <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, transform: `scale(${s})`, transformOrigin: "0 0" }}>
             <Cam />
           </div>
@@ -240,10 +242,10 @@ export const ProfileWall: React.FC = () => {
         </div>
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 270, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 4 }}>
-        {Array.from({ length: 6 }, (_, i) => {
+        {Array.from({ length: 3 }, (_, i) => {
           const k = pop(f, 2 + i * 3, 14, 220);
           return (
-            <div key={i} style={{ position: "relative", height: 300, overflow: "hidden", opacity: op(k), transform: `scale(${0.85 + 0.15 * m1(k)})` }}>
+            <div key={i} style={{ position: "relative", height: 600, overflow: "hidden", opacity: op(k), transform: `scale(${0.85 + 0.15 * m1(k)})` }}>
               <Pic n={i} />
               <div style={{ position: "absolute", left: 14, bottom: 10, color: "#fff", fontSize: 24, fontWeight: 700, textShadow: "0 1px 6px rgba(0,0,0,0.6)" }}>{p.chart?.values[i] !== undefined ? `▶ ${p.chart.values[i]}${p.chart.unit ?? ""}` : ""}</div>
             </div>
@@ -389,17 +391,17 @@ export const TierList: React.FC = () => {
   return (
     <div style={{ ...fill, overflow: "hidden" }}>
       <Cam />
-      <div style={{ position: "absolute", left: 30, top: 110, width: 560, borderRadius: 24, overflow: "hidden", background: "rgba(20,20,24,0.82)", border: "2px solid rgba(255,255,255,0.15)", fontFamily: inter, opacity: op(pop(f, 0)) }}>
+      <div style={{ position: "absolute", left: 260, top: 1000, width: 560, borderRadius: 24, overflow: "hidden", background: "rgba(20,20,24,0.82)", border: "2px solid rgba(255,255,255,0.15)", fontFamily: inter, opacity: op(pop(f, 0)) }}>
         <div style={{ padding: "18px 24px", fontSize: 34, fontWeight: 800, color: "#fff" }}>{p.title ? plain(p.title) : "My reels, ranked"}</div>
         {TIERS.map(([t, c], i) => (
-          <div key={t} style={{ display: "flex", height: 150, borderTop: "2px solid #000" }}>
+          <div key={t} style={{ display: "flex", height: 130, borderTop: "2px solid #000" }}>
             <div style={{ width: 120, background: c, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 64, fontWeight: 900, color: "#111" }}>{t}</div>
             <div style={{ flex: 1, display: "flex", gap: 8, padding: 10 }}>
               {Array.from({ length: i < 2 ? 2 : 1 }, (_, j) => {
                 const at = 8 + (i * 2 + j) * 7;
                 const k = pop(f, at, 12, 220);
                 return (
-                  <div key={j} style={{ width: 96, height: 130, borderRadius: 10, overflow: "hidden", transform: `translateY(${(1 - m1(k)) * -300}px)`, opacity: op(k) }}>
+                  <div key={j} style={{ width: 96, height: 110, borderRadius: 10, overflow: "hidden", transform: `translateY(${(1 - m1(k)) * -300}px)`, opacity: op(k) }}>
                     <Pic n={i * 2 + j} />
                   </div>
                 );
