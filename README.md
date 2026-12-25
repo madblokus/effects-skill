@@ -23,7 +23,7 @@ git clone https://github.com/madblokus/effects-skill ~/.claude/skills/effects
 cd ~/.claude/skills/effects && ./setup.sh
 ```
 
-It runs once, takes a few minutes and downloads about 1 to 2 GB.
+It runs once, takes a few minutes and needs about 3 GB of free space.
 
 ## Use
 
