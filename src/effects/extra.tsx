@@ -1,7 +1,7 @@
 /* Effects 22 to 36. */
 import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { Cam, FaceCrop, H, Rich, W, anton, clamp, fill, hand, inter, lora, m1, mono, op, plain, pop, rnd, useP, useProgress } from "../kit";
+import { Cam, FaceCrop, H, Rich, SAFE, W, anton, clamp, fill, hand, inter, lora, m1, mono, op, plain, pop, rnd, useP, useProgress } from "../kit";
 
 /* The clip scaled into a box of width w (keeps 9:16) */
 const Mini: React.FC<{ w: number; style?: React.CSSProperties }> = ({ w, style }) => (
@@ -70,9 +70,9 @@ export const ComicBook: React.FC = () => {
     <div style={{ ...fill, overflow: "hidden", background: "#111" }}>
       <Cam grade={false} style={{ filter: "contrast(1.7) saturate(1.9) brightness(1.05)" }} />
       <div style={{ ...fill, backgroundImage: "radial-gradient(rgba(0,0,0,0.35) 2.5px, transparent 3px)", backgroundSize: "12px 12px", mixBlendMode: "multiply" }} />
-      <div style={{ position: "absolute", left: 40, top: 110, width: 720, height: 420, clipPath: `polygon(${pts})`, background: "#ffe12a", transform: `rotate(-8deg) scale(${m1(k)})` }} />
-      <div style={{ position: "absolute", left: 40, top: 110, width: 720, height: 420, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: anton, fontSize: Math.min(150, Math.floor(1000 / word.length)), color: "#ff2a2a", WebkitTextStroke: "6px #111", transform: `rotate(-8deg) scale(${m1(k)})`, whiteSpace: "nowrap" }}>{word}</div>
-      <div style={{ position: "absolute", inset: 26, border: "18px solid #111", borderRadius: 6 }} />
+      <div style={{ position: "absolute", left: SAFE + 24, top: 130, width: 720, height: 420, clipPath: `polygon(${pts})`, background: "#ffe12a", transform: `rotate(-8deg) scale(${m1(k)})` }} />
+      <div style={{ position: "absolute", left: SAFE + 24, top: 130, width: 720, height: 420, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: anton, fontSize: Math.min(150, Math.floor(1000 / word.length)), color: "#ff2a2a", WebkitTextStroke: "6px #111", transform: `rotate(-8deg) scale(${m1(k)})`, whiteSpace: "nowrap" }}>{word}</div>
+      <div style={{ position: "absolute", inset: 0, border: `${SAFE - 24}px solid #111` }} />
     </div>
   );
 };
@@ -118,7 +118,7 @@ export const Duotone: React.FC = () => {
       <Cam grade={false} style={{ filter: "grayscale(1) contrast(1.25) brightness(1.6)", mixBlendMode: "screen" }} />
       <div style={{ ...fill, background: p.accent, mixBlendMode: "multiply" }} />
       <div style={{ ...fill, background: "linear-gradient(transparent 60%, rgba(27,15,92,0.85))" }} />
-      <div style={{ position: "absolute", left: 60, right: 60, top: 1420, fontFamily: anton, fontSize: 210, lineHeight: 0.95, color: "#fff", opacity: op(pop(f, 6)), transform: `translateY(${(1 - m1(pop(f, 6))) * 60}px)` }}>{(p.word ?? "FOCUS").toUpperCase()}</div>
+      <div style={{ position: "absolute", left: SAFE, right: SAFE, top: 1420, fontFamily: anton, fontSize: 210, lineHeight: 0.95, color: "#fff", opacity: op(pop(f, 6)), transform: `translateY(${(1 - m1(pop(f, 6))) * 60}px)` }}>{(p.word ?? "FOCUS").toUpperCase()}</div>
     </div>
   );
 };
@@ -136,10 +136,10 @@ export const Scanline: React.FC = () => {
       <div style={{ ...fill, background: "repeating-linear-gradient(rgba(0,0,0,0.45) 0 3px, transparent 3px 7px)" }} />
       <div style={{ position: "absolute", left: 0, right: 0, top: bar, height: 160, background: "linear-gradient(transparent, rgba(150,255,170,0.18), transparent)" }} />
       <div style={{ ...fill, borderRadius: 60, boxShadow: "inset 0 0 160px 40px rgba(0,0,0,0.85)" }} />
-      <div style={{ position: "absolute", left: 80, top: 120, fontFamily: mono, fontSize: 40, color: "#9fffad", textShadow: "0 0 10px #2bff5a" }}>
+      <div style={{ position: "absolute", left: SAFE, top: 120, fontFamily: mono, fontSize: 40, color: "#9fffad", textShadow: "0 0 10px #2bff5a" }}>
         CH-36 · {String(f).padStart(5, "0")}
       </div>
-      <div style={{ position: "absolute", left: 80, right: 80, bottom: 200, fontFamily: mono, fontSize: 54, color: "#b8ffc3", textShadow: "0 0 12px #2bff5a" }}>
+      <div style={{ position: "absolute", left: SAFE, right: SAFE, bottom: 200, fontFamily: mono, fontSize: 54, color: "#b8ffc3", textShadow: "0 0 12px #2bff5a" }}>
         {typed}
         <span style={{ opacity: f % 20 < 10 ? 1 : 0 }}>█</span>
       </div>
@@ -180,15 +180,15 @@ export const BreakingNews: React.FC = () => {
   return (
     <div style={{ ...fill, overflow: "hidden" }}>
       <Cam />
-      <div style={{ position: "absolute", left: 50, top: 90, display: "flex", gap: 14, fontFamily: inter, fontWeight: 900, fontSize: 32 }}>
+      <div style={{ position: "absolute", left: SAFE, top: 90, display: "flex", gap: 14, fontFamily: inter, fontWeight: 900, fontSize: 32 }}>
         <span style={{ background: "#d5122b", color: "#fff", padding: "10px 20px", borderRadius: 6 }}>
           <span style={{ opacity: f % 30 < 18 ? 1 : 0.3 }}>●</span> LIVE
         </span>
         <span style={{ background: "rgba(0,0,0,0.6)", color: "#fff", padding: "10px 20px", borderRadius: 6 }}>{clock}</span>
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, bottom: 230, transform: `translateX(${(1 - m1(k)) * -1100}px)` }}>
-        <div style={{ display: "inline-block", marginLeft: 40, background: "#ffcc00", color: "#111", fontFamily: inter, fontWeight: 900, fontSize: 30, padding: "8px 22px" }}>BREAKING NEWS</div>
-        <div style={{ margin: "0 40px", background: "#fff", padding: "22px 30px", fontFamily: inter, fontWeight: 900, fontSize: 60, lineHeight: 1.08, color: "#111", borderLeft: "14px solid #d5122b" }}>
+        <div style={{ display: "inline-block", marginLeft: SAFE, background: "#ffcc00", color: "#111", fontFamily: inter, fontWeight: 900, fontSize: 30, padding: "8px 22px" }}>BREAKING NEWS</div>
+        <div style={{ margin: `0 ${SAFE}px`, background: "#fff", padding: "22px 30px", fontFamily: inter, fontWeight: 900, fontSize: 60, lineHeight: 1.08, color: "#111", borderLeft: "14px solid #d5122b" }}>
           <Rich text={(p.headline ?? "ONE *CLIP.* 36 EFFECTS. *ZERO* APPS.").replace(/\n/g, " ")} color="#d5122b" />
         </div>
       </div>
@@ -208,7 +208,7 @@ export const QuoteCard: React.FC = () => {
   return (
     <div style={{ ...fill, overflow: "hidden" }}>
       <Cam style={{ filter: "brightness(0.45) blur(2px)" }} />
-      <div style={{ position: "absolute", left: 70, right: 70, top: 1180, borderRadius: 36, background: "rgba(18,16,15,0.78)", border: "2px solid rgba(255,255,255,0.14)", backdropFilter: "blur(10px)", padding: "50px 60px", color: "#fff", opacity: op(k), transform: `translateY(${(1 - m1(k)) * 80}px)` }}>
+      <div style={{ position: "absolute", left: SAFE, right: SAFE, top: 1180, borderRadius: 36, background: "rgba(18,16,15,0.78)", border: "2px solid rgba(255,255,255,0.14)", backdropFilter: "blur(10px)", padding: "50px 60px", color: "#fff", opacity: op(k), transform: `translateY(${(1 - m1(k)) * 80}px)` }}>
         <div style={{ fontFamily: lora, fontSize: 220, lineHeight: 0.6, color: p.accent, height: 110 }}>“</div>
         <div style={{ fontFamily: lora, fontStyle: "italic", fontSize: 72, lineHeight: 1.18 }}>{quote}</div>
         <div style={{ display: "flex", alignItems: "center", gap: 22, marginTop: 50, fontFamily: inter }}>
@@ -258,20 +258,20 @@ export const ProgressRing: React.FC = () => {
   return (
     <div style={{ ...fill, overflow: "hidden" }}>
       <Cam />
-      <div style={{ position: "absolute", left: 30, right: 30, top: 50, display: "flex", gap: 8 }}>
+      <div style={{ position: "absolute", left: SAFE, right: SAFE, top: 50, display: "flex", gap: 8 }}>
         {Array.from({ length: segs }, (_, i) => (
           <div key={i} style={{ flex: 1, height: 8, borderRadius: 4, background: "rgba(255,255,255,0.35)", overflow: "hidden" }}>
             <div style={{ width: `${Math.max(0, Math.min(1, prog * segs - i)) * 100}%`, height: "100%", background: "#fff" }} />
           </div>
         ))}
       </div>
-      <div style={{ position: "absolute", left: 30, top: 80, display: "flex", alignItems: "center", gap: 16, fontFamily: inter, color: "#fff", fontWeight: 700, fontSize: 32, textShadow: "0 1px 6px rgba(0,0,0,0.5)" }}>
+      <div style={{ position: "absolute", left: SAFE, top: 80, display: "flex", alignItems: "center", gap: 16, fontFamily: inter, color: "#fff", fontWeight: 700, fontSize: 32, textShadow: "0 1px 6px rgba(0,0,0,0.5)" }}>
         <div style={{ width: 66, height: 66, borderRadius: 33, overflow: "hidden", border: "3px solid #fff" }}>
           <FaceCrop size={60} n={1} />
         </div>
         {p.handle.replace(/^@/, "")} <span style={{ opacity: 0.7, fontWeight: 500 }}>· 2 h</span>
       </div>
-      <svg width={360} height={360} viewBox="0 0 360 360" style={{ position: "absolute", right: 50, bottom: 170 }}>
+      <svg width={360} height={360} viewBox="0 0 360 360" style={{ position: "absolute", right: SAFE - 17, bottom: 170 }}>
         <circle cx={180} cy={180} r={150} fill="rgba(0,0,0,0.45)" stroke="rgba(255,255,255,0.25)" strokeWidth={26} />
         <circle cx={180} cy={180} r={150} fill="none" stroke={p.accent} strokeWidth={26} strokeLinecap="round" strokeDasharray={`${942 * prog} 942`} transform="rotate(-90 180 180)" />
         <text x={180} y={200} textAnchor="middle" fill="#fff" fontFamily={anton} fontSize={92}>
@@ -328,7 +328,7 @@ export const NeonFrame: React.FC = () => {
   return (
     <div style={{ ...fill, overflow: "hidden" }}>
       <Cam style={{ filter: "brightness(0.85)" }} />
-      <div style={{ position: "absolute", inset: 46, borderRadius: 56, border: `10px solid #ffe6f2`, boxShadow: `0 0 ${glow}px ${c}, 0 0 ${glow * 2}px ${c}, inset 0 0 ${glow}px ${c}`, opacity: on }} />
+      <div style={{ position: "absolute", inset: SAFE, borderRadius: 56, border: `10px solid #ffe6f2`, boxShadow: `0 0 ${glow}px ${c}, 0 0 ${glow * 2}px ${c}, inset 0 0 ${glow}px ${c}`, opacity: on }} />
       <div style={{ position: "absolute", left: 0, right: 0, bottom: 200, textAlign: "center", fontFamily: hand, fontSize: 170, color: "#ffe6f2", textShadow: `0 0 10px ${c}, 0 0 30px ${c}, 0 0 70px ${c}`, opacity: on, transform: "rotate(-4deg)" }}>{p.word ?? "live"}</div>
     </div>
   );
@@ -344,7 +344,7 @@ export const Typewriter: React.FC = () => {
   return (
     <div style={{ ...fill, overflow: "hidden" }}>
       <Cam />
-      <div style={{ position: "absolute", left: 50, right: 50, top: 1200, borderRadius: 26, overflow: "hidden", background: "rgba(16,16,18,0.88)", border: "2px solid rgba(255,255,255,0.12)", boxShadow: "0 24px 60px rgba(0,0,0,0.45)", opacity: op(k), transform: `translateY(${(1 - m1(k)) * 60}px)` }}>
+      <div style={{ position: "absolute", left: SAFE, right: SAFE, top: 1200, borderRadius: 26, overflow: "hidden", background: "rgba(16,16,18,0.88)", border: "2px solid rgba(255,255,255,0.12)", boxShadow: "0 24px 60px rgba(0,0,0,0.45)", opacity: op(k), transform: `translateY(${(1 - m1(k)) * 60}px)` }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "16px 22px", background: "rgba(255,255,255,0.06)" }}>
           {["#ff5f57", "#febc2e", "#28c840"].map((c) => (
             <span key={c} style={{ width: 20, height: 20, borderRadius: 10, background: c }} />

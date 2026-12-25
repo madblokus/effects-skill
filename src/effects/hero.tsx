@@ -1,7 +1,7 @@
 /* Effects 1 to 7. */
 import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { Cam, FaceCrop, Fg, Glass, H, Pic, Rich, Spark, Still, W, anton, clamp, fill, inter, lora, m1, mono, op, plain, pop, useP, useProgress, waveH } from "../kit";
+import { Cam, FaceCrop, Fg, Glass, H, Pic, Rich, Spark, Still, SAFE, W, anton, clamp, fill, inter, lora, m1, mono, op, plain, pop, useP, useProgress, waveH } from "../kit";
 
 const ORANGE = "#d97757";
 const CHART = { values: [615, 353, 295, 182, 144, 141, 89], labels: ["Reel 1", "Reel 2", "Reel 3", "Reel 4", "Reel 5", "Reel 6", "Reel 7"], unit: "K" };
@@ -20,7 +20,7 @@ export const GlassWidgets: React.FC = () => {
   return (
     <div style={{ ...fill, overflow: "hidden" }}>
       <Cam />
-      <Glass x={40} y={70} w={290} h={330} k={k(0)}>
+      <Glass x={SAFE} y={70} w={290} h={330} k={k(0)}>
         <div style={{ fontSize: 26, opacity: 0.85 }}>Claude</div>
         <div style={{ fontSize: 150, fontWeight: 800, lineHeight: 1, marginTop: 6 }}>36</div>
         <div style={{ fontSize: 28, lineHeight: 1.15, marginTop: 8, opacity: 0.9 }}>
@@ -29,7 +29,7 @@ export const GlassWidgets: React.FC = () => {
           one clip
         </div>
       </Glass>
-      <Glass x={690} y={70} w={350} h={130} k={k(1)}>
+      <Glass x={W - SAFE - 350} y={70} w={350} h={130} k={k(1)}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 26, fontWeight: 700 }}>
           <span style={{ width: 14, height: 14, borderRadius: 7, background: "#ff4d4d", opacity: f % 30 < 18 ? 1 : 0.3 }} /> Rendering
         </div>
@@ -38,7 +38,7 @@ export const GlassWidgets: React.FC = () => {
         </div>
         <div style={{ marginTop: 8, fontSize: 20, opacity: 0.85 }}>4K render · {Math.round(prog * 100)} %</div>
       </Glass>
-      <Glass x={690} y={220} w={350} h={130} k={k(2)}>
+      <Glass x={W - SAFE - 350} y={220} w={350} h={130} k={k(2)}>
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: 34, fontWeight: 800, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{p.name}</div>
@@ -49,7 +49,7 @@ export const GlassWidgets: React.FC = () => {
           </div>
         </div>
       </Glass>
-      <Glass x={40} y={1190} w={300} h={300} k={k(3)} light>
+      <Glass x={SAFE} y={1190} w={300} h={300} k={k(3)} light>
         <div style={{ fontSize: 28, fontWeight: 800 }}>Top reels</div>
         <div style={{ fontSize: 50, fontWeight: 900, color: "#d64a3a", lineHeight: 1.1 }}>{fmt(chart.values[0], chart.unit)}</div>
         <div style={{ display: "flex", alignItems: "flex-end", gap: 10, height: 120, marginTop: 10 }}>
@@ -58,11 +58,11 @@ export const GlassWidgets: React.FC = () => {
           ))}
         </div>
       </Glass>
-      <Glass x={40} y={1510} w={260} h={170} k={k(4)}>
+      <Glass x={SAFE} y={1510} w={260} h={170} k={k(4)}>
         <div style={{ fontSize: 22, color: "#ffb3a8", fontWeight: 800 }}>FOLLOWERS</div>
         <div style={{ fontSize: 76, fontWeight: 900, lineHeight: 1 }}>{p.followers ?? "71K"}</div>
       </Glass>
-      <Glass x={720} y={1190} w={320} h={220} k={k(5)}>
+      <Glass x={W - SAFE - 320} y={1190} w={320} h={220} k={k(5)}>
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
           <div style={{ width: 70, height: 70, borderRadius: 18, background: ORANGE, display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Spark size={44} color="#fff" />
@@ -79,7 +79,7 @@ export const GlassWidgets: React.FC = () => {
           <span>⏭</span>
         </div>
       </Glass>
-      <div style={{ position: "absolute", left: 800, top: 1440, width: 210, height: 210, opacity: op(k(6)), transform: `scale(${0.8 + 0.2 * m1(k(6))})` }}>
+      <div style={{ position: "absolute", left: W - SAFE - 240, top: 1440, width: 210, height: 210, opacity: op(k(6)), transform: `scale(${0.8 + 0.2 * m1(k(6))})` }}>
         <svg width={210} height={210} viewBox="0 0 210 210">
           <circle cx={105} cy={105} r={92} fill="rgba(255,248,240,0.3)" stroke="rgba(255,255,255,0.35)" strokeWidth={14} />
           <circle cx={105} cy={105} r={92} fill="none" stroke="#22c55e" strokeWidth={14} strokeLinecap="round" strokeDasharray={`${578 * prog} 578`} transform="rotate(-90 105 105)" />
@@ -112,10 +112,10 @@ export const Documentary: React.FC = () => {
   const ghost = (p.word ?? "EVERY DAY").toUpperCase().split(" ");
   return (
     <div style={{ ...fill, overflow: "hidden", background: "radial-gradient(90% 60% at 40% 45%, #4a0f33 0%, #22071a 55%, #0e0309 100%)" }}>
-      <div style={{ position: "absolute", left: 50, top: 110, right: 50, fontFamily: inter, fontWeight: 700, fontSize: 26, letterSpacing: 4, color: "#f4d9e6" }}>{p.kicker ?? "SPECIAL EDITION · EDITED BY CLAUDE"}</div>
+      <div style={{ position: "absolute", left: SAFE, top: 110, right: SAFE, fontFamily: inter, fontWeight: 700, fontSize: 26, letterSpacing: 4, color: "#f4d9e6" }}>{p.kicker ?? "SPECIAL EDITION · EDITED BY CLAUDE"}</div>
       <div style={{ position: "absolute", left: 40, top: 520, width: 640, height: 640, borderRadius: 320, background: `radial-gradient(circle, transparent 52%, ${pink} 60%, ${pink}40 70%, transparent 78%)`, transform: `scale(${0.85 + 0.15 * m1(t)})` }} />
       <div style={{ position: "absolute", left: 40, top: 520, width: 640, height: 640, borderRadius: 320, background: `radial-gradient(circle, ${pink}59, transparent 62%)` }} />
-      <div style={{ position: "absolute", right: 40, top: 1180, fontFamily: anton, fontSize: 260, lineHeight: 0.9, color: "transparent", WebkitTextStroke: "3px rgba(255,255,255,0.12)", textAlign: "right", whiteSpace: "nowrap" }}>
+      <div style={{ position: "absolute", right: SAFE, top: 1180, fontFamily: anton, fontSize: 260, lineHeight: 0.9, color: "transparent", WebkitTextStroke: "3px rgba(255,255,255,0.12)", textAlign: "right", whiteSpace: "nowrap" }}>
         {ghost.map((g, i) => (
           <div key={i}>{g}</div>
         ))}
@@ -125,11 +125,11 @@ export const Documentary: React.FC = () => {
       ) : (
         <Cam grade={false} style={{ filter: "grayscale(1) contrast(1.15)", ...subject }} />
       )}
-      <div style={{ position: "absolute", left: 610, right: 30, top: 300, fontFamily: anton, fontSize: 118, lineHeight: 1.02, color: "#fff", transform: `translateX(${(1 - m1(t)) * 200}px)`, opacity: op(t) }}>
+      <div style={{ position: "absolute", left: 600, right: SAFE, top: 300, fontFamily: anton, fontSize: 118, lineHeight: 1.02, color: "#fff", transform: `translateX(${(1 - m1(t)) * 200}px)`, opacity: op(t) }}>
         <Rich text={p.headline ?? "ONE *CLIP.*\n36 EFFECTS.\n*ZERO* APPS."} color={pink} />
       </div>
-      <div style={{ position: "absolute", left: 50, top: 1490, padding: "10px 24px", background: pink, color: "#fff", fontFamily: inter, fontWeight: 900, fontSize: 44, letterSpacing: 2 }}>{p.name.toUpperCase()}</div>
-      <div style={{ position: "absolute", left: 56, top: 1572, color: "#f4d9e6", fontFamily: inter, fontSize: 30 }}>{p.handle}</div>
+      <div style={{ position: "absolute", left: SAFE, top: 1490, padding: "10px 24px", background: pink, color: "#fff", fontFamily: inter, fontWeight: 900, fontSize: 44, letterSpacing: 2 }}>{p.name.toUpperCase()}</div>
+      <div style={{ position: "absolute", left: SAFE, top: 1572, color: "#f4d9e6", fontFamily: inter, fontSize: 30 }}>{p.handle}</div>
       <div style={{ position: "absolute", left: 690, top: 1220, width: 300, height: 92, borderRadius: 18, background: clicked ? "#fff" : "#1f8fff", color: clicked ? "#111" : "#fff", fontFamily: inter, fontWeight: 800, fontSize: 40, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 10px 30px rgba(0,0,0,0.4)", transform: `scale(${f >= 13 && f < 17 ? 0.92 : 1})` }}>
         {clicked ? "Following" : "Follow"}
       </div>
@@ -145,12 +145,12 @@ export const Orbit: React.FC = () => {
   const p = useP();
   const f = useCurrentFrame();
   const k = pop(f, 0, 16, 160);
-  const cx0 = p.face.x * W;
+  const cx0 = W / 2;
   const cy0 = Math.max(820, Math.min(1180, p.face.y * H + 300));
   const items = Array.from({ length: 5 }, (_, i) => {
     /* tilted orbit: behind the head at the top, in front only at chest height */
     const a = (i / 5) * Math.PI * 2 + f * 0.04 + 0.4;
-    const cx = cx0 + Math.cos(a) * 395 * m1(k);
+    const cx = cx0 + Math.cos(a) * 340 * m1(k);
     const cy = cy0 + Math.sin(a) * 520 * m1(k);
     const depth = Math.sin(a);
     return { i, cx, cy, depth, s: 0.82 + 0.25 * depth };
@@ -180,35 +180,35 @@ export const KallawaySplit: React.FC = () => {
   const avg = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
   const HH = 470;
   const base = 820;
-  const step = 896 / vals.length;
+  const step = (W - 2 * SAFE - 68) / vals.length;
   const ticks = [0, 1, 2, 3].map((i) => Math.round((max * i) / 3));
   const camTop = Math.max(1100 - H, Math.min(0, 0.32 * 1100 - p.face.y * H));
   return (
     <div style={{ ...fill, overflow: "hidden", background: "#efe9df", fontFamily: inter }}>
-      <div style={{ position: "absolute", left: 60, right: 60, top: 100, fontSize: 64, fontWeight: 800, color: "#1d1b18", lineHeight: 1.05 }}>
+      <div style={{ position: "absolute", left: SAFE, right: SAFE, top: 100, fontSize: 64, fontWeight: 800, color: "#1d1b18", lineHeight: 1.05 }}>
         <Rich text={chart.title ?? "My 7 best reels\nby *views*"} color="#c8402f" style={{ fontFamily: lora, fontStyle: "italic", textDecoration: "underline", textDecorationThickness: 3 }} />
       </div>
       {ticks.map((v) => (
-        <div key={v} style={{ position: "absolute", left: 40, top: base - (v / max) * HH - 12, fontSize: 20, color: "#8b857a", fontWeight: 700 }}>{v ? fmt(v, chart.unit) : "0"}</div>
+        <div key={v} style={{ position: "absolute", left: SAFE, top: base - (v / max) * HH - 12, fontSize: 20, color: "#8b857a", fontWeight: 700 }}>{v ? fmt(v, chart.unit) : "0"}</div>
       ))}
-      <div style={{ position: "absolute", left: 120, right: 40, top: base - (avg / max) * HH, borderTop: "3px dashed #c8402f", opacity: op(pop(f, 14, 14, 200)) }}>
+      <div style={{ position: "absolute", left: SAFE + 68, right: SAFE, top: base - (avg / max) * HH, borderTop: "3px dashed #c8402f", opacity: op(pop(f, 14, 14, 200)) }}>
         <span style={{ position: "absolute", right: 0, top: -34, color: "#c8402f", fontWeight: 800, fontSize: 24 }}>avg {fmt(avg, chart.unit)}</span>
       </div>
       {vals.map((v, i) => {
         const g = m1(pop(f, i * 2, 15, 170));
         const h = (v / max) * HH * g;
-        const x = 130 + i * step;
+        const x = SAFE + 78 + i * step;
         const bw = step * 0.76;
         return (
           <React.Fragment key={i}>
             <div style={{ position: "absolute", left: x, top: base - h, width: bw, height: h, borderRadius: "10px 10px 0 0", background: i === 0 ? "#f2c94c" : "#d64a3a" }} />
             <div style={{ position: "absolute", left: x - 20, width: bw + 40, top: base - h - 52, textAlign: "center", fontFamily: anton, fontSize: 40, color: "#1d1b18", opacity: op(g) }}>{fmt(v, chart.unit)}</div>
-            <div style={{ position: "absolute", left: x - 20, width: bw + 40, top: base + 12, textAlign: "center", fontSize: 21, fontWeight: 700, color: "#3b372f", whiteSpace: "nowrap", overflow: "hidden" }}>{chart.labels[i] ?? ""}</div>
+            <div style={{ position: "absolute", left: x - 20, width: bw + 40, top: base + 12, textAlign: "center", fontSize: 18, fontWeight: 700, color: "#3b372f", whiteSpace: "nowrap", overflow: "hidden" }}>{chart.labels[i] ?? ""}</div>
           </React.Fragment>
         );
       })}
-      <div style={{ position: "absolute", left: 40, top: 900, width: 1000, height: 1100, borderRadius: 44, overflow: "hidden" }}>
-        <Cam style={{ left: -40, top: camTop }} />
+      <div style={{ position: "absolute", left: SAFE, top: 900, width: W - 2 * SAFE, height: 1100, borderRadius: 44, overflow: "hidden" }}>
+        <Cam style={{ left: -SAFE, top: camTop }} />
       </div>
     </div>
   );
@@ -252,7 +252,7 @@ export const Checklist: React.FC = () => {
   return (
     <div style={{ ...fill, overflow: "hidden" }}>
       <Cam />
-      <div style={{ position: "absolute", left: 50, right: 50, top: 1130, borderRadius: 34, background: "rgba(28,26,24,0.82)", backdropFilter: "blur(16px)", border: "2px solid rgba(255,255,255,0.12)", padding: "26px 34px", fontFamily: inter, color: "#fff", opacity: op(k), transform: `translateY(${(1 - m1(k)) * 80}px)` }}>
+      <div style={{ position: "absolute", left: SAFE, right: SAFE, top: 1130, borderRadius: 34, background: "rgba(28,26,24,0.82)", backdropFilter: "blur(16px)", border: "2px solid rgba(255,255,255,0.12)", padding: "26px 34px", fontFamily: inter, color: "#fff", opacity: op(k), transform: `translateY(${(1 - m1(k)) * 80}px)` }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 36, fontWeight: 800, marginBottom: 16 }}>
           <Spark size={34} color={ORANGE} /> Claude is editing
           <span style={{ marginLeft: "auto", fontSize: 24, color: "#a19f97", fontWeight: 600 }}>
@@ -296,7 +296,7 @@ export const Timeline: React.FC = () => {
       <div style={{ position: "absolute", left: 0, right: 0, top: 60, textAlign: "center", fontSize: 72, fontWeight: 800, color: "#1d1b18" }}>
         <Rich text={p.title ?? "Claude *edits it*"} color="#c8402f" style={{ fontFamily: lora, fontStyle: "italic", fontWeight: 500 }} />
       </div>
-      <div style={{ position: "absolute", left: 40, top: 170, width: 1000, height: 680, borderRadius: 30, background: "#2a1533", border: "4px solid #5b2c66", boxShadow: "0 20px 50px rgba(0,0,0,0.3)", padding: 24, boxSizing: "border-box", opacity: op(k), transform: `scale(${0.92 + 0.08 * m1(k)})` }}>
+      <div style={{ position: "absolute", left: SAFE, top: 170, width: W - 2 * SAFE, height: 680, borderRadius: 30, background: "#2a1533", border: "4px solid #5b2c66", boxShadow: "0 20px 50px rgba(0,0,0,0.3)", padding: 24, boxSizing: "border-box", opacity: op(k), transform: `scale(${0.92 + 0.08 * m1(k)})` }}>
         <div style={{ display: "flex", justifyContent: "space-between", fontFamily: mono, fontSize: 20, color: "#f0a3c8", marginBottom: 16 }}>
           <span>● ● ●  EDIT · RENDER</span>
           <span>4K · 30FPS</span>
@@ -347,8 +347,8 @@ export const Timeline: React.FC = () => {
           <span style={{ fontFamily: anton, fontSize: 40, color: "#f2c94c" }}>{Math.round(prog * 100)} %</span>
         </div>
       </div>
-      <div style={{ position: "absolute", left: 40, top: 890, width: 1000, height: 1100, borderRadius: 44, overflow: "hidden" }}>
-        <Cam style={{ left: -40, top: camTop }} />
+      <div style={{ position: "absolute", left: SAFE, top: 890, width: W - 2 * SAFE, height: 1100, borderRadius: 44, overflow: "hidden" }}>
+        <Cam style={{ left: -SAFE, top: camTop }} />
       </div>
     </div>
   );

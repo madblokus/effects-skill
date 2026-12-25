@@ -14,6 +14,8 @@ export const hand = loadCaveat("normal", { weights: ["700"], subsets: ["latin", 
 
 export const W = 1080;
 export const H = 1920;
+/* Phones crop the left and right edges of a full-screen reel: text, cards and panels stay this far inside, only the background reaches the edges. */
+export const SAFE = 100;
 
 /* Head position as fractions of the frame (0-1). size = head width. */
 export type Face = { x: number; y: number; size: number; top: number };

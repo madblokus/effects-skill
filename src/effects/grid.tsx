@@ -1,13 +1,13 @@
 /* Effects 8 to 21. */
 import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { Cam, FaceCrop, Fg, H, Pic, Rich, W, anton, clamp, fill, hand, inter, m1, mono, op, plain, pop, rnd, useP } from "../kit";
+import { Cam, FaceCrop, Fg, H, Pic, Rich, SAFE, W, anton, clamp, fill, hand, inter, m1, mono, op, plain, pop, rnd, useP } from "../kit";
 
 /* ===================== 8. lineup ===================== */
 export const Lineup: React.FC = () => {
   const p = useP();
   const f = useCurrentFrame();
-  const D = 184;
+  const D = 160;
   return (
     <div style={{ ...fill, overflow: "hidden" }}>
       <Cam />
@@ -16,7 +16,7 @@ export const Lineup: React.FC = () => {
         const k = pop(f, 4 + i * 4, 12, 220);
         const bob = Math.sin(f / 14 + i) * 6;
         return (
-          <div key={i} style={{ position: "absolute", left: 32 + i * 208, top: 120 + Math.abs(2 - i) * 34 + bob, width: D, height: D, borderRadius: D / 2, overflow: "hidden", border: "6px solid #fff", boxShadow: "0 14px 30px rgba(0,0,0,0.4)", transform: `scale(${m1(k)})`, opacity: op(k) }}>
+          <div key={i} style={{ position: "absolute", left: SAFE + i * 180, top: 120 + Math.abs(2 - i) * 34 + bob, width: D, height: D, borderRadius: D / 2, overflow: "hidden", border: "6px solid #fff", boxShadow: "0 14px 30px rgba(0,0,0,0.4)", transform: `scale(${m1(k)})`, opacity: op(k) }}>
             <FaceCrop size={D - 12} n={i * 2} zoom={1.5} />
           </div>
         );
@@ -37,8 +37,8 @@ export const ShortcutRain: React.FC = () => {
         const speed = 9 + rnd(i) * 8;
         const start = rnd(i + 50) * 2400;
         const y = ((start + f * speed) % 2300) - 250;
-        const x = 20 + rnd(i + 100) * 960;
         const size = 86 + rnd(i + 7) * 50;
+        const x = SAFE + rnd(i + 100) * (W - 2 * SAFE - size);
         const rot = (rnd(i + 3) - 0.5) * 50 + f * (rnd(i + 9) - 0.5) * 3;
         const label = KEYS[i % KEYS.length];
         return (
@@ -59,13 +59,13 @@ export const RedCollage: React.FC = () => {
   return (
     <div style={{ ...fill, overflow: "hidden", background: "#c8102e" }}>
       <div style={{ ...fill, backgroundImage: "radial-gradient(rgba(0,0,0,0.22) 3px, transparent 3.5px)", backgroundSize: "18px 18px" }} />
-      <div style={{ position: "absolute", left: 40, top: 190, fontFamily: anton, fontSize: 300, lineHeight: 0.86, color: "rgba(0,0,0,0.18)", transform: "rotate(-7deg)", whiteSpace: "nowrap" }}>
+      <div style={{ position: "absolute", left: 90, top: 190, fontFamily: anton, fontSize: 300, lineHeight: 0.86, color: "rgba(0,0,0,0.18)", transform: "rotate(-7deg)", whiteSpace: "nowrap" }}>
         {(p.word ?? "CLAUDE").toUpperCase()}
         <br />
         {(p.word ?? "CLAUDE").toUpperCase()}
       </div>
       {p.cutFrames > 0 ? <Fg grade={false} style={{ filter: "grayscale(1) contrast(1.45) brightness(1.05)" }} /> : <Cam grade={false} style={{ filter: "grayscale(1) contrast(1.4)", mixBlendMode: "multiply" }} />}
-      <div style={{ position: "absolute", left: 60, right: 60, top: 1300, transform: `rotate(-4deg) scale(${0.6 + 0.4 * m1(k)})`, opacity: op(k) }}>
+      <div style={{ position: "absolute", left: SAFE + 24, right: SAFE + 24, top: 1300, transform: `rotate(-4deg) scale(${0.6 + 0.4 * m1(k)})`, opacity: op(k) }}>
         <div style={{ background: "#f6ead6", color: "#161616", padding: "34px 40px", fontFamily: anton, fontSize: 104, lineHeight: 1, boxShadow: "0 18px 40px rgba(0,0,0,0.35)" }}>
           <Rich text={p.headline ?? "ONE *CLIP.*\n36 EFFECTS.\n*ZERO* APPS."} color="#c8102e" />
         </div>
@@ -86,7 +86,7 @@ export const CommentBox: React.FC = () => {
   return (
     <div style={{ ...fill, overflow: "hidden" }}>
       <Cam />
-      <div style={{ position: "absolute", left: 50, right: 50, bottom: 230, borderRadius: 40, background: "#fff", padding: "30px 34px", display: "flex", gap: 24, alignItems: "flex-start", fontFamily: inter, boxShadow: "0 24px 60px rgba(0,0,0,0.35)", transform: `translateY(${(1 - m1(k)) * 500}px)` }}>
+      <div style={{ position: "absolute", left: SAFE, right: SAFE, bottom: 230, borderRadius: 40, background: "#fff", padding: "30px 34px", display: "flex", gap: 24, alignItems: "flex-start", fontFamily: inter, boxShadow: "0 24px 60px rgba(0,0,0,0.35)", transform: `translateY(${(1 - m1(k)) * 500}px)` }}>
         <div style={{ width: 92, height: 92, borderRadius: 46, overflow: "hidden", flexShrink: 0, border: "3px solid #e1306c" }}>
           <FaceCrop size={86} n={3} />
         </div>
@@ -119,15 +119,15 @@ export const CoverStar: React.FC = () => {
       <div style={{ ...fill, background: "linear-gradient(rgba(0,0,0,0.15), transparent 35%, transparent 60%, rgba(0,0,0,0.55))" }} />
       <div style={{ position: "absolute", left: 0, right: 0, top, textAlign: "center", fontFamily: anton, fontSize: size, lineHeight: 1, color: p.accent === "#ff2d87" ? "#e11d2e" : p.accent, letterSpacing: -2, whiteSpace: "nowrap", transform: `translateY(${(1 - m1(k)) * -80}px)`, opacity: op(k) }}>{name}</div>
       <Fg />
-      <div style={{ position: "absolute", left: 50, right: 50, top: top + size * 1.02, display: "flex", justifyContent: "space-between", fontFamily: inter, fontWeight: 800, fontSize: 24, letterSpacing: 3, color: "#fff", textShadow: "0 2px 8px rgba(0,0,0,0.5)" }}>
+      <div style={{ position: "absolute", left: SAFE, right: SAFE, top: top + size * 1.02, display: "flex", justifyContent: "space-between", fontFamily: inter, fontWeight: 800, fontSize: 24, letterSpacing: 3, color: "#fff", textShadow: "0 2px 8px rgba(0,0,0,0.5)" }}>
         <span>No. 36</span>
         
         <span>{p.handle}</span>
       </div>
-      <div style={{ position: "absolute", left: 56, bottom: 220, width: 640, fontFamily: anton, fontSize: 92, lineHeight: 1.02, color: "#fff", textShadow: "0 4px 24px rgba(0,0,0,0.5)", opacity: op(pop(f, 14)) }}>
+      <div style={{ position: "absolute", left: SAFE, bottom: 220, width: 640, fontFamily: anton, fontSize: 92, lineHeight: 1.02, color: "#fff", textShadow: "0 4px 24px rgba(0,0,0,0.5)", opacity: op(pop(f, 14)) }}>
         <Rich text={p.headline ?? "ONE *CLIP.*\n36 EFFECTS.\n*ZERO* APPS."} color="#ffd23f" />
       </div>
-      <div style={{ position: "absolute", right: 56, bottom: 120, width: 170, height: 96, background: "#fff", padding: 10, boxSizing: "border-box" }}>
+      <div style={{ position: "absolute", right: SAFE, bottom: 120, width: 170, height: 96, background: "#fff", padding: 10, boxSizing: "border-box" }}>
         <div style={{ height: "100%", background: "repeating-linear-gradient(90deg,#111 0 3px,transparent 3px 6px,#111 6px 7px,transparent 7px 11px)" }} />
       </div>
     </div>
@@ -145,11 +145,11 @@ export const HeadlineWall: React.FC = () => {
       <Cam />
       {notes.map((s, i) => {
         const k = pop(f, 4 + i * 6, 11, 240);
-        const x = 40 + (i % 2) * 510 + (i > 1 ? 30 : 0);
+        const x = SAFE + 10 + (i % 2) * 450;
         const y = 90 + Math.floor(i / 2) * 1130 + (i % 2) * 30;
         const rot = [-6, 5, 4, -5][i];
         return (
-          <div key={i} style={{ position: "absolute", left: x, top: y, width: 450, height: 250, background: colors[i], boxShadow: "0 16px 30px rgba(0,0,0,0.3)", transform: `rotate(${rot}deg) scale(${1.4 - 0.4 * m1(k)})`, opacity: op(k), padding: "40px 34px", boxSizing: "border-box", fontFamily: hand, fontSize: 76, lineHeight: 1, color: "#1d1b18" }}>
+          <div key={i} style={{ position: "absolute", left: x, top: y, width: 410, height: 250, background: colors[i], boxShadow: "0 16px 30px rgba(0,0,0,0.3)", transform: `rotate(${rot}deg) scale(${1.4 - 0.4 * m1(k)})`, opacity: op(k), padding: "40px 34px", boxSizing: "border-box", fontFamily: hand, fontSize: 76, lineHeight: 1, color: "#1d1b18" }}>
             <div style={{ position: "absolute", left: 160, top: -18, width: 130, height: 40, background: "rgba(255,255,255,0.55)", transform: "rotate(-3deg)" }} />
             {s}
           </div>
@@ -175,7 +175,7 @@ export const PhoneFan: React.FC = () => {
   return (
     <div style={{ ...fill, overflow: "hidden", background: "#111" }}>
       <Cam style={{ filter: "brightness(0.4) blur(14px)", transform: "scale(1.1)" }} />
-      <div style={{ ...fill, transform: "scale(0.76)", transformOrigin: "50% 45%" }}>
+      <div style={{ ...fill, transform: "scale(0.66)", transformOrigin: "50% 45%" }}>
       {[-1, 1, 0].map((n) => (
         <Phone key={n} style={{ left: 340 + n * 250 * m1(k), top: 430 + Math.abs(n) * 90, transform: `rotate(${n * 16 * m1(k)}deg)`, transformOrigin: "50% 110%", zIndex: n === 0 ? 2 : 1 }}>
           {n === 0 ? (
@@ -220,7 +220,7 @@ export const ProfileWall: React.FC = () => {
   const camTop = Math.max(1080 - H, Math.min(0, 0.3 * 1080 - p.face.y * H));
   return (
     <div style={{ ...fill, overflow: "hidden", background: "#fff", fontFamily: inter, color: "#111" }}>
-      <div style={{ position: "absolute", left: 40, right: 40, top: 60, display: "flex", alignItems: "center", gap: 36 }}>
+      <div style={{ position: "absolute", left: SAFE, right: SAFE, top: 60, display: "flex", alignItems: "center", gap: 36 }}>
         <div style={{ width: 160, height: 160, borderRadius: 80, padding: 6, background: "conic-gradient(#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75)", flexShrink: 0 }}>
           <div style={{ width: 148, height: 148, borderRadius: 74, overflow: "hidden", border: "4px solid #fff", boxSizing: "border-box" }}>
             <FaceCrop size={140} n={2} />
@@ -241,7 +241,7 @@ export const ProfileWall: React.FC = () => {
           <div style={{ fontSize: 26, marginTop: 10, color: "#444" }}>{p.name} · edited by Claude</div>
         </div>
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 270, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 4 }}>
+      <div style={{ position: "absolute", left: SAFE, right: SAFE, top: 270, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 4 }}>
         {Array.from({ length: 3 }, (_, i) => {
           const k = pop(f, 2 + i * 3, 14, 220);
           return (
@@ -252,8 +252,8 @@ export const ProfileWall: React.FC = () => {
           );
         })}
       </div>
-      <div style={{ position: "absolute", left: 40, top: 900, width: 1000, height: 1080, borderRadius: 44, overflow: "hidden" }}>
-        <Cam style={{ left: -40, top: camTop }} />
+      <div style={{ position: "absolute", left: SAFE, top: 900, width: W - 2 * SAFE, height: 1080, borderRadius: 44, overflow: "hidden" }}>
+        <Cam style={{ left: -SAFE, top: camTop }} />
       </div>
     </div>
   );
@@ -280,11 +280,11 @@ export const Noise: React.FC = () => {
       <div style={{ ...fill, background: "repeating-linear-gradient(rgba(0,0,0,0.12) 0 2px, transparent 2px 5px)" }} />
       <div style={{ ...fill, background: "radial-gradient(75% 60% at 50% 50%, transparent 55%, rgba(0,0,0,0.75))" }} />
       <div style={{ ...fill, background: "linear-gradient(110deg, rgba(255,120,40,0.18), transparent 35%)", opacity: 0.6 + 0.4 * Math.sin(f / 23) }} />
-      <div style={{ position: "absolute", left: 70, top: 110, fontFamily: mono, fontWeight: 700, fontSize: 46, color: "#fff", textShadow: "0 0 6px rgba(255,255,255,0.6)" }}>
+      <div style={{ position: "absolute", left: SAFE, top: 110, fontFamily: mono, fontWeight: 700, fontSize: 46, color: "#fff", textShadow: "0 0 6px rgba(255,255,255,0.6)" }}>
         <span style={{ color: "#ff3b30", opacity: f % 30 < 18 ? 1 : 0 }}>●</span> REC
       </div>
-      <div style={{ position: "absolute", right: 70, top: 110, fontFamily: mono, fontSize: 40, color: "#fff" }}>{tc}</div>
-      <div style={{ position: "absolute", right: 70, bottom: 140, fontFamily: mono, fontWeight: 700, fontSize: 48, color: "#ffb02e", textShadow: "0 0 8px rgba(255,150,0,0.7)" }}>
+      <div style={{ position: "absolute", right: SAFE, top: 110, fontFamily: mono, fontSize: 40, color: "#fff" }}>{tc}</div>
+      <div style={{ position: "absolute", right: SAFE, bottom: 140, fontFamily: mono, fontWeight: 700, fontSize: 48, color: "#ffb02e", textShadow: "0 0 8px rgba(255,150,0,0.7)" }}>
         {months[d.getMonth()]} {String(d.getDate()).padStart(2, "0")} {d.getFullYear()}
       </div>
     </div>
@@ -343,7 +343,7 @@ export const SplitHeadline: React.FC = () => {
   const camTop = Math.max(1180 - H, Math.min(0, 0.3 * 1180 - p.face.y * H));
   return (
     <div style={{ ...fill, overflow: "hidden", background: "#f7f5ef" }}>
-      <div style={{ position: "absolute", left: 70, right: 70, top: 150, fontFamily: inter, fontWeight: 900, fontSize: 120, lineHeight: 1.04, letterSpacing: -3, color: "#111", opacity: op(pop(f, 0)) }}>
+      <div style={{ position: "absolute", left: SAFE, right: SAFE, top: 150, fontFamily: inter, fontWeight: 900, fontSize: 120, lineHeight: 1.04, letterSpacing: -3, color: "#111", opacity: op(pop(f, 0)) }}>
         {parts.map((s, i) =>
           s.startsWith("*") ? (
             <span key={i} style={{ background: `linear-gradient(90deg, #4ade80 ${wipe}%, transparent ${wipe}%)`, padding: "0 12px", borderRadius: 10 }}>
